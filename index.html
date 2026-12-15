@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>DocReader — Local Document Reader & PDF Export</title>
+<meta name="theme-color" content="#17212f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DocReader">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <script src="mammoth.browser.min.js"></script>
 <script src="html2pdf.bundle.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -347,6 +354,9 @@ $('column-fit').addEventListener('change',()=>{if(!activeSheetRows)return;column
 $('sheet-wrap').addEventListener('change',()=>{applySheetWrap();closePdfPreview()});
 for(const id of ['size','orientation','font','fit','margin','repeat-header'])$(id).addEventListener('change',closePdfPreview);
 const dz=$('dropzone');dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click()}});dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');openFile(e.dataTransfer.files?.[0])});
+if('serviceWorker' in navigator&&window.isSecureContext){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>console.warn('PWA registration failed',e)));
+}
 </script>
 </body>
 </html>
